@@ -1,7 +1,7 @@
 ````markdown
 # Student Records
 
-Team motto: Progression, not perfection
+Team motto: Live your life to the fullest
 
 An Android app to Create, Read, Update and Delete student records (name, course, year level).
 Records are stored in a Room database, so they survive closing the app. Screens are written in
