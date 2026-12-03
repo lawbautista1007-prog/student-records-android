@@ -56,7 +56,7 @@ fun AddStudentScreen(viewModel: StudentViewModel, onDone: () -> Unit) {
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
-
+            // Displays an error message if validation fails
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 
 
@@ -78,7 +78,7 @@ fun AddStudentScreen(viewModel: StudentViewModel, onDone: () -> Unit) {
                                 yearLevel = year.trim().toInt()
                             )
                         )
-                        
+
                         onDone()
                     }
                 }) { Text("Save") }
