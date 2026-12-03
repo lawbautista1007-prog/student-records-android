@@ -78,7 +78,7 @@ fun AddStudentScreen(viewModel: StudentViewModel, onDone: () -> Unit) {
                                 yearLevel = year.trim().toInt() // Converts year from String to Integer
                             )
                         )
-                        // Returns to the previous screen after saving
+
                         onDone()
                     }
                 }) { Text("Save") }
