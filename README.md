@@ -18,9 +18,9 @@ If Android Studio offers to upgrade AGP or Gradle, accepting is fine.
 |---|---|
 | README, Gradle files, MainActivity, StudentViewModel, data/* | Bautista, Lawrence Jr. C. |
 | util/Validation.kt, ui/AddStudentScreen.kt | Bandong, Josiah S. |
-| ui/StudentListScreen.kt | Member 3 |
-| ui/EditStudentScreen.kt | Member 4 |
-| ui/DeleteConfirmDialog.kt, ui/theme/*, strings.xml | Member 5 |
+| ui/StudentListScreen.kt | Baniago, Angel B. |
+| ui/EditStudentScreen.kt | Batacan, Elaime Grace S. |
+| ui/DeleteConfirmDialog.kt, ui/theme/*, strings.xml | Beato, Jerome Ivan P. |
 
 ## Team rules
 - Pull before you start, commit only your own files.
