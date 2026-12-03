@@ -13,6 +13,7 @@ fun DeleteConfirmDialog(studentName: String, onConfirm: () -> Unit, onDismiss: (
         title = { Text("Delete student?") },
         text = { Text("Delete $studentName? This cannot be undone.") },
         confirmButton = {
+            // Red Delete button
             TextButton(onClick = onConfirm) {
                 Text("Delete", color = MaterialTheme.colorScheme.error)
             }

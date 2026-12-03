@@ -6,6 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
+// Color scheme for light mode
 private val LightColors = lightColorScheme(
     primary = BluePrimaryLight,
     onPrimary = BlueOnPrimaryLight,
@@ -14,6 +15,7 @@ private val LightColors = lightColorScheme(
     surface = SurfaceLight
 )
 
+// Color scheme for dark mode
 private val DarkColors = darkColorScheme(
     primary = BluePrimaryDark,
     onPrimary = BlueOnPrimaryDark,
@@ -22,6 +24,9 @@ private val DarkColors = darkColorScheme(
     surface = SurfaceDark
 )
 
+/**
+ * App theme. Picks the light or dark colors based on the phone's setting.
+ */
 @Composable
 fun StudentRecordsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
