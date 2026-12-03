@@ -15,7 +15,14 @@ import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.data.Student
 
-
+/**
+ * Read screen (Baniago): shows all students, lets the user search by
+ * name or course, and starts the add, edit and delete flows.
+ *
+ * @param viewModel      shared ViewModel that holds the data and search text
+ * @param onAddClick     called when the + button is tapped (go to Add screen)
+ * @param onStudentClick called with a student's id when a card is tapped (go to Edit screen)
+ */
 @OptIn(ExperimentalMaterial3Api::class) // TopAppBar is still marked experimental
 @Composable
 fun StudentListScreen(
