@@ -59,26 +59,26 @@ fun AddStudentScreen(viewModel: StudentViewModel, onDone: () -> Unit) {
             // Displays an error message if validation fails
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 
-
+            // Row places the Save and Cancel buttons beside each other
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 
-
+                // Save button: validates the inputs before adding a student
                 Button(onClick = {
-
+                    // Checks if the entered student information is valid
                     val message = validateStudent(name, course, year)
                     if (message != null) {
-
+                        // If invalid, display the validation error
                         error = message
                     } else {
-
+                        // If valid, create a Student object and add it through the ViewModel
                         viewModel.addStudent(
                             Student(
-                                name = name.trim(),
+                                name = name.trim(), // Removes unnecessary spaces
                                 course = course.trim(),
-                                yearLevel = year.trim().toInt()
+                                yearLevel = year.trim().toInt() // Converts year from String to Integer
                             )
                         )
-
+                        // Returns to the previous screen after saving
                         onDone()
                     }
                 }) { Text("Save") }
