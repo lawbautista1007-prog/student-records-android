@@ -11,6 +11,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.data.Student
+import com.example.studentrecords.util.validateStudent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,13 +24,15 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
     var course by remember { mutableStateOf("") }
     var year by remember { mutableStateOf("") }
 
+    // Validation error message (null means no error)
+    var error by remember { mutableStateOf<String?>(null) }
+
     // Load the student once, and again only if studentId changes
     LaunchedEffect(studentId) {
         val loaded = viewModel.getStudent(studentId)
         if (loaded == null) {
             onDone() // record no longer exists, so close the screen
         } else {
-            // Save the student and fill the text fields with its current values
             student = loaded
             name = loaded.name
             course = loaded.course
@@ -40,31 +43,25 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
     Scaffold(
         topBar = { TopAppBar(title = { Text("Edit student") }) }
     ) { innerPadding ->
-        // Show the form only after the student has finished loading
         if (student != null) {
             Column(
                 modifier = Modifier
-                    .padding(innerPadding)            // space for the top bar
-                    .padding(16.dp)                   // screen margin
+                    .padding(innerPadding)
+                    .padding(16.dp)
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()), // scrollable on small screens
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Name field
                 OutlinedTextField(
                     value = name, onValueChange = { name = it },
                     label = { Text("Name") }, singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
-
-                // Course field
                 OutlinedTextField(
                     value = course, onValueChange = { course = it },
                     label = { Text("Course") }, singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
-
-                // Year level field (opens the number keyboard)
                 OutlinedTextField(
                     value = year, onValueChange = { year = it },
                     label = { Text("Year level (1-5)") }, singleLine = true,
@@ -72,8 +69,18 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                // Cancel: close the screen without saving
-                OutlinedButton(onClick = onDone) { Text("Cancel") }
+                // Show the error message in red only if there is one
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Save: validate the input (saving is added in the next commit)
+                    Button(onClick = {
+                        error = validateStudent(name, course, year) // null means valid
+                    }) { Text("Save") }
+
+                    // Cancel: close the screen without saving
+                    OutlinedButton(onClick = onDone) { Text("Cancel") }
+                }
             }
         }
     }
