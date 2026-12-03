@@ -1,5 +1,6 @@
 package com.example.studentrecords.ui
 
+import android.app.Application
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,6 +12,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.data.Student
@@ -116,4 +119,21 @@ fun StudentListScreen(
             onDismiss = { toDelete = null }      // Cancel: close the dialog, keep the record
         )
     }
+}
+
+/**
+ * Preview so the screen can be seen in Split or Design view without running the app.
+ * It creates a real StudentViewModel, so the list shows whatever is in the database.
+ */
+@Preview(showBackground = true)
+@Composable
+fun StudentListScreenPreview() {
+    val context = LocalContext.current
+    val viewModel = remember { StudentViewModel(context.applicationContext as Application) }
+
+    StudentListScreen(
+        viewModel = viewModel,
+        onAddClick = {},
+        onStudentClick = {}
+    )
 }
