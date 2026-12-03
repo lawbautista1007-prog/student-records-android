@@ -1,7 +1,7 @@
 ````markdown
 # Student Records
 
-Team motto: tbd
+Team motto: We Commit, We Push, We Huss
 
 An Android app to Create, Read, Update and Delete student records (name, course, year level).
 Records are stored in a Room database, so they survive closing the app. Screens are written in
